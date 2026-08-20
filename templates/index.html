@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Cuisine AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+:root{--bg:#fffaf4;--card:#fff;--text:#252525;--muted:#777;--primary:#e85d04;--border:#eee}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+body.dark{--bg:#121212;--card:#1e1e1e;--text:#fff;--muted:#bbb;--border:#333}
+nav{min-height:70px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 5%;position:sticky;top:0;z-index:10;gap:15px}
+.logo{font-size:23px;font-weight:bold;color:var(--primary)}
+.nav-links{display:flex;gap:16px;list-style:none;flex-wrap:wrap}
+.nav-links button{background:none;border:0;color:var(--text);cursor:pointer}
+select,input,textarea{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;width:100%;outline:0}
+button.primary{background:var(--primary);color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-weight:bold}
+main{width:90%;max-width:1200px;margin:auto}.page{display:none;padding:45px 0}.page.active{display:block}
+.hero{text-align:center;padding:60px 10px}.hero h1{font-size:46px;margin-bottom:15px}.hero h1 span{color:var(--primary)}
+.hero p{max-width:760px;margin:auto;color:var(--muted);line-height:1.7;font-size:18px}
+.search-box{max-width:750px;margin:30px auto;display:flex;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:25px}
+.card,.result{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;line-height:1.7}
+.card:hover{transform:translateY(-3px)}
+.chat-container{max-width:900px;margin:auto}.chat-box{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;min-height:400px;max-height:550px;overflow:auto;margin-bottom:15px}
+.message{padding:13px;border-radius:12px;margin-bottom:12px;white-space:pre-wrap;line-height:1.6}.user{background:var(--primary);color:#fff;margin-left:15%}.ai{background:var(--bg);border:1px solid var(--border);margin-right:15%}
+.chat-input{display:flex;gap:10px}.chat-input input{flex:1}
+.setting{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:15px;max-width:700px;margin-left:auto;margin-right:auto}
+footer{text-align:center;padding:30px;color:var(--muted)}
+@media(max-width:800px){nav{align-items:flex-start;flex-wrap:wrap}.nav-links{overflow:auto;width:100%}.hero h1{font-size:34px}.search-box,.chat-input{flex-direction:column}.user,.ai{margin-left:0;margin-right:0}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">🌍 World Cuisine AI</div>
+<ul class="nav-links">
+<li><button onclick="showPage('home')">Home</button></li>
+<li><button onclick="showPage('explore')">Explore</button></li>
+<li><button onclick="showPage('chef')">AI Chef</button></li>
+<li><button onclick="showPage('favorites')">Favorites</button></li>
+<li><button onclick="showPage('meal')">Meal Planner</button></li>
+<li><button onclick="showPage('chefs')">Famous Chefs</button></li>
+<li><button onclick="showPage('settings')">Settings</button></li>
+</ul>
+<select id="language" onchange="saveLanguage()" style="width:auto">
+<option>English</option><option>Tamil</option><option>Hindi</option><option>Malayalam</option>
+<option>Telugu</option><option>Kannada</option><option>French</option><option>Spanish</option>
+<option>Arabic</option><option>Japanese</option><option>Korean</option><option>Chinese</option>
+</select>
+</nav>
+
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<h1>Explore the <span>World</span> Through Food 🌎</h1>
+<p>Discover traditional recipes, regional cuisines, ingredients, famous dishes,
+cooking techniques and food cultures with your intelligent AI culinary companion.</p>
+<div class="search-box"><input id="homeSearch" placeholder="Search a dish, country or ingredient..."><button class="primary" onclick="performSearch()">Search</button></div>
+</div>
+<h2>Discover Cuisines</h2>
+<div class="cards">
+<div class="card"><h3>🇮🇳 Indian Cuisine</h3><p>Tamil Nadu, Kerala, Punjab, Gujarat, Rajasthan and more.</p></div>
+<div class="card"><h3>🇯🇵 Japanese Cuisine</h3><p>Sushi, ramen, tempura and traditional Japanese food.</p></div>
+<div class="card"><h3>🇮🇹 Italian Cuisine</h3><p>Pasta, pizza, risotto and regional Italian dishes.</p></div>
+<div class="card"><h3>🇲🇽 Mexican Cuisine</h3><p>Tacos, tamales, mole and Mexican food traditions.</p></div>
+</div>
+</section>
+
+<section id="explore" class="page"><h1>🌎 Explore Cuisines</h1>
+<div class="cards">
+<div class="card"><h3>🇮🇳 India</h3><p>Tamil Nadu • Kerala • Karnataka • Andhra Pradesh • Telangana • Punjab • Gujarat • Rajasthan • West Bengal • Kashmir</p></div>
+<div class="card"><h3>🇨🇳 China</h3><p>Sichuan • Cantonese • Hunan • Shandong • Fujian</p></div>
+<div class="card"><h3>🇰🇷 Korea</h3><p>Kimchi • Bibimbap • Bulgogi • Korean street food</p></div>
+<div class="card"><h3>🇹🇭 Thailand</h3><p>Pad Thai • Tom Yum • Green Curry • Massaman Curry</p></div>
+<div class="card"><h3>🇫🇷 France</h3><p>French pastries • Soups • Sauces • Regional cuisine</p></div>
+<div class="card"><h3>🌍 Africa</h3><p>Ethiopian • Nigerian • Moroccan • South African cuisines</p></div>
+<div class="card"><h3>🌎 Americas</h3><p>Mexican • Brazilian • Peruvian • American cuisines</p></div>
+<div class="card"><h3>🌍 Middle East</h3><p>Arabic • Turkish • Lebanese • Persian cuisines</p></div>
+</div></section>
+
+<section id="chef" class="page"><h1>👨‍🍳 AI Chef</h1><p style="color:var(--muted);margin:10px 0 25px">Ask about recipes, ingredients, cuisines or cooking.</p>
+<div class="chat-container"><div id="chatBox" class="chat-box"><div class="message ai">👋 Hello! I'm your World Cuisine AI Chef. Ask me for a recipe, cuisine recommendation, substitution or cooking help.</div></div>
+<div class="chat-input"><input id="chatInput" placeholder="Ask your AI Chef..." onkeydown="handleEnter(event)"><button class="primary" onclick="sendMessage()">Send</button></div></div></section>
+
+<section id="favorites" class="page"><h1>❤️ Favorites</h1><div id="favoritesList" class="cards"></div></section>
+
+<section id="meal" class="page"><h1>🍽️ Meal Planner</h1>
+<div class="card" style="margin-top:25px"><label>How many days?</label><select id="days" style="margin:10px 0 20px"><option value="1">1 Day</option><option value="3">3 Days</option><option value="5">5 Days</option><option value="7" selected>7 Days</option></select>
+<label>Your preferences</label><textarea id="mealPreferences" placeholder="Example: Vegetarian, Indian food, medium spice, budget friendly..."></textarea>
+<button class="primary" style="margin-top:15px" onclick="createMealPlan()">Create Meal Plan</button></div><div id="mealResult"></div></section>
+
+<section id="chefs" class="page"><h1>👨‍🍳 Famous Chefs</h1>
+<div class="search-box"><input id="chefSearch" placeholder="Example: Indian chefs, Japanese chefs..."><button class="primary" onclick="findChefs()">Explore</button></div><div id="chefResult"></div></section>
+
+<section id="settings" class="page"><h1>⚙️ Settings</h1>
+<div class="setting"><h3>Appearance</h3><select id="theme" onchange="changeTheme()"><option value="light">Light Mode</option><option value="dark">Dark Mode</option><option value="system">System Default</option></select></div>
+<div class="setting"><h3>Food Preferences</h3><input id="favoriteCuisine" placeholder="Favorite cuisine e.g. Indian" style="margin:8px 0">
+<select id="diet" style="margin:8px 0"><option>No preference</option><option>Vegetarian</option><option>Vegan</option><option>Halal</option><option>Jain</option><option>Gluten-Free</option><option>Dairy-Free</option></select>
+<select id="spice" style="margin:8px 0"><option>Mild</option><option selected>Medium</option><option>Spicy</option><option>Very Spicy</option></select>
+<select id="skill" style="margin:8px 0"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+<div class="setting"><h3>Data</h3><button class="primary" onclick="clearFavorites()">Clear Favorites</button></div>
+</section>
+</main>
+<footer>🌍 World Cuisine AI — Culture • Tradition • Ingredients • Cooking • Discovery</footer>
+
+<script>
+let currentLanguage=localStorage.getItem("language")||"English";
+document.getElementById("language").value=currentLanguage;
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");if(id==="favorites")loadFavorites()}
+function saveLanguage(){currentLanguage=document.getElementById("language").value;localStorage.setItem("language",currentLanguage)}
+function addMessage(text,type){let b=document.getElementById("chatBox"),m=document.createElement("div");m.className="message "+type;m.textContent=text;b.appendChild(m);b.scrollTop=b.scrollHeight}
+function handleEnter(e){if(e.key==="Enter")sendMessage()}
+async function sendMessage(){let i=document.getElementById("chatInput"),msg=i.value.trim();if(!msg)return;addMessage(msg,"user");i.value="";addMessage("👨‍🍳 Thinking...","ai");try{let r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg,language:currentLanguage})});let d=await r.json();let a=document.querySelectorAll(".message.ai");a[a.length-1].textContent=d.response||d.error}catch(e){document.querySelectorAll(".message.ai").item(document.querySelectorAll(".message.ai").length-1).textContent="Unable to connect to the AI server."}}
+function performSearch(){let q=document.getElementById("homeSearch").value.trim();if(!q)return;showPage("chef");document.getElementById("chatInput").value=q;sendMessage()}
+async function createMealPlan(){let result=document.getElementById("mealResult");result.innerHTML='<div class="result">🍳 Creating your meal plan...</div>';let r=await fetch("/api/meal-plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({days:document.getElementById("days").value,preferences:document.getElementById("mealPreferences").value,language:currentLanguage})});let d=await r.json();result.innerHTML='<div class="result">'+esc(d.response||d.error)+'</div>'}
+async function findChefs(){let q=document.getElementById("chefSearch").value.trim()||"famous chefs around the world";let r=await fetch("/api/chefs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,language:currentLanguage})});let d=await r.json();document.getElementById("chefResult").innerHTML='<div class="result">'+esc(d.response||d.error)+'</div>'}
+function esc(t){let d=document.createElement("div");d.textContent=t||"";return d.innerHTML}
+function changeTheme(){let t=document.getElementById("theme").value;localStorage.setItem("theme",t);applyTheme(t)}
+function applyTheme(t){if(t==="dark")document.body.classList.add("dark");else if(t==="light")document.body.classList.remove("dark");else document.body.classList.toggle("dark",matchMedia("(prefers-color-scheme: dark)").matches)}
+function saveSettings(){let s={favoriteCuisine:document.getElementById("favoriteCuisine").value,diet:document.getElementById("diet").value,spice:document.getElementById("spice").value,skill:document.getElementById("skill").value};localStorage.setItem("foodSettings",JSON.stringify(s))}
+function loadSettings(){let s=JSON.parse(localStorage.getItem("foodSettings")||"{}");if(s.favoriteCuisine)document.getElementById("favoriteCuisine").value=s.favoriteCuisine;if(s.diet)document.getElementById("diet").value=s.diet;if(s.spice)document.getElementById("spice").value=s.spice;if(s.skill)document.getElementById("skill").value=s.skill}
+function loadFavorites(){let c=document.getElementById("favoritesList"),f=JSON.parse(localStorage.getItem("favorites")||"[]");c.innerHTML=f.length?f.map(x=>'<div class="card"><h3>🍽️ '+esc(x)+'</h3></div>').join(""):'<div class="card"><h3>No favorites yet ❤️</h3><p>Your favorite dishes will appear here.</p></div>'}
+function clearFavorites(){localStorage.removeItem("favorites");loadFavorites();alert("Favorites cleared.")}
+document.querySelectorAll("#settings input,#settings select").forEach(e=>e.addEventListener("change",saveSettings));
+let theme=localStorage.getItem("theme")||"system";document.getElementById("theme").value=theme;applyTheme(theme);loadSettings();
+</script>
+</body>
+</html>
